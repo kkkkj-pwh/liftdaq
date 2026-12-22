@@ -1,0 +1,21 @@
+name = "liftdaq"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Cloudflare KV namespace binding for OAuth state, tokens, and API cache.
+# Create a namespace in Cloudflare and replace the placeholder ID before deploying.
+# When unbound (e.g. local Node smoke tests), src/store.js falls back to an in-memory Map.
+[[kv_namespaces]]
+binding = "LIFTDQ_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Non-secret environment variables can go under [vars].
+# Do NOT commit HEVY_CLIENT_ID or HEVY_CLIENT_SECRET here.
+# Inject credentials via `wrangler secret put` or Worker Environment Variables
+# in the Cloudflare Dashboard / API:
+#   - HEVY_CLIENT_ID      (secret)
+#   - HEVY_CLIENT_SECRET  (secret)
+#   - HEVY_REDIRECT_URI   (optional override; defaults to <origin>/oauth/callback)
+#
+# [vars]
+# APP_MODE = "demo"
